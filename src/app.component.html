@@ -1,0 +1,66 @@
+<main class="min-h-screen flex items-center justify-center font-sans p-4">
+  <div class="bg-white rounded-3xl rounded-br-[100px] md:rounded-br-[150px] p-8 shadow-lg w-full max-w-2xl">
+    
+    <!-- Input Fields -->
+    <div class="border-b border-slate-200 pb-12 relative">
+      <div class="flex flex-col max-w-xs">
+        <label for="dob" 
+               [class.text-red-500]="genericError()"
+               class="text-sm font-bold tracking-widest text-slate-500 mb-2 uppercase">Date of Birth</label>
+        <input id="dob" 
+               type="date"
+               [value]="dob()"
+               (input)="onDateChange($event)"
+               [class.border-red-500]="genericError()"
+               class="p-3 border rounded-lg text-lg font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition">
+        @if (genericError()) {
+          <p class="text-red-500 text-xs italic mt-1">{{ genericError() }}</p>
+        }
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="absolute -bottom-10 right-0 left-0 flex justify-center md:justify-end">
+        <div class="flex items-center gap-4">
+            <button (click)="reset()" 
+                    class="bg-slate-200 text-slate-800 rounded-full px-8 py-5 font-bold hover:bg-slate-300 focus:outline-none focus:ring-4 focus:ring-slate-300 transition-all duration-300 transform hover:scale-105">
+              Reset
+            </button>
+            <button (click)="calculateAge()" 
+                    class="bg-purple-600 rounded-full p-5 hover:bg-slate-800 focus:outline-none focus:ring-4 focus:ring-purple-300 transition-all duration-300 transform hover:scale-110">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 46 44">
+                <g fill="none" stroke="#FFF" stroke-width="3">
+                  <path d="M1 22.019C8.333 21.686 23 25.616 23 44M23 44V0M45 22.019C37.667 21.686 23 25.616 23 44"/>
+                </g>
+              </svg>
+            </button>
+        </div>
+      </div>
+    </div>
+   
+    <!-- Result Display -->
+    <div class="pt-12">
+      @if (calculatedAge(); as age) {
+        <p class="text-5xl md:text-7xl font-extrabold italic animate-fade-in-up">
+          <span class="text-purple-600">{{ age.years }}</span> years
+        </p>
+        <p class="text-5xl md:text-7xl font-extrabold italic animate-fade-in-up" [style.animation-delay]="'150ms'">
+          <span class="text-purple-600">{{ age.months }}</span> months
+        </p>
+        <p class="text-5xl md:text-7xl font-extrabold italic animate-fade-in-up" [style.animation-delay]="'300ms'">
+          <span class="text-purple-600">{{ age.days }}</span> days
+        </p>
+      } @else {
+        <p class="text-5xl md:text-7xl font-extrabold italic">
+          <span class="text-purple-600">--</span> years
+        </p>
+        <p class="text-5xl md:text-7xl font-extrabold italic">
+          <span class="text-purple-600">--</span> months
+        </p>
+        <p class="text-5xl md:text-7xl font-extrabold italic">
+          <span class="text-purple-600">--</span> days
+        </p>
+      }
+    </div>
+
+  </div>
+</main>
